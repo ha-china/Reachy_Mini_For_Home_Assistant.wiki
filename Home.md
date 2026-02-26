@@ -16,9 +16,7 @@ Deep integration of Reachy Mini robot with Home Assistant.
 source /venvs/apps_venv/bin/activate
 pip install git+https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git
 
-
 #中国用户：
-
 pip install git+https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
