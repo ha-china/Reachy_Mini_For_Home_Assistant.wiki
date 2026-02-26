@@ -13,11 +13,13 @@ Deep integration of Reachy Mini robot with Home Assistant.
 ## Installation
 
 ```bash
-git lfs install
-git clone https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git
-cd Reachy_Mini_For_Home_Assistant
 source /venvs/apps_venv/bin/activate
-pip install . --force
+pip install git+https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git
+```
+
+中国用户：
+```bash
+pip install git+https://ghproxy.net/https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
 ## Requirements
@@ -30,13 +32,13 @@ pip install . --force
 
 Okay Nabu (default), Hey Jarvis, Alexa, Hey Luna, Stop
 
-## Home Assistant Integration
+## Connect to Home Assistant
 
-Connects via ESPHome protocol on port 6053. Auto-discovered via mDNS.
+Auto-discovered via mDNS, or manually add ESPHome integration with robot IP:6053
 
 ## Wiki Pages
 
-- [[Troubleshooting|Troubleshooting]] - Common issues and solutions
+- [[Troubleshooting|Troubleshooting]] - Common issues
 
 ---
 
