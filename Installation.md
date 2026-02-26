@@ -41,7 +41,13 @@ cd Reachy_Mini_For_Home_Assistant
 
 Git LFS will automatically download the model files (.tflite, .onnx, .pt, .flac).
 
-### Step 3: Install the Package
+### Step 3: Activate Virtual Environment
+
+```bash
+source /venvs/apps_venv/bin/activate
+```
+
+### Step 4: Install the Package
 
 ```bash
 pip install . --force
@@ -50,12 +56,13 @@ pip install . --force
 Or install directly from GitHub (requires manual LFS file download):
 
 ```bash
+source /venvs/apps_venv/bin/activate
 pip install git+https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git --force
 ```
 
 **Note:** `pip install git+...` does NOT download LFS files automatically. You must clone and install locally.
 
-### Step 4: Start the App
+### Step 5: Start the App
 
 The app will automatically:
 - Start ESPHome server on port 6053
@@ -63,7 +70,7 @@ The app will automatically:
 - Register with mDNS for auto-discovery
 - Connect to Sendspin server if available
 
-### Step 5: Connect to Home Assistant
+### Step 6: Connect to Home Assistant
 
 **Automatic (Recommended):**
 Home Assistant will auto-discover Reachy Mini via mDNS.
