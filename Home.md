@@ -1,58 +1,42 @@
 # Reachy Mini for Home Assistant
 
-Deep integration of Reachy Mini robot with Home Assistant, providing voice assistant, face tracking, gesture detection, and more.
+Deep integration of Reachy Mini robot with Home Assistant.
 
 ## Features
 
-- 🎤 **Voice Assistant** - Wake word detection with "Okay Nabu", STT/TTS via Home Assistant
-- 👀 **Face Tracking** - YOLO-based face detection with head/body following
-- ✋ **Gesture Detection** - Recognizes 10+ hand gestures with robot responses
-- 😊 **35 Emotions** - Rich emotional expressions
-- 🔊 **Multi-Room Audio** - Sendspin support for synchronized playback
-- 📍 **DOA Tracking** - Turns toward sound source on wake word
+- 🎤 Voice Assistant - Wake word detection, STT/TTS via Home Assistant
+- 👀 Face Tracking - YOLO-based face detection
+- ✋ Gesture Detection - 10+ hand gestures with robot responses
+- 😊 35 Emotions - Rich emotional expressions
+- 🔊 Multi-Room Audio - Sendspin support
 
-## Quick Start
-
-### Installation
+## Installation
 
 ```bash
 git lfs install
 git clone https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git
 cd Reachy_Mini_For_Home_Assistant
+source /venvs/apps_venv/bin/activate
 pip install . --force
 ```
 
-### Requirements
+## Requirements
 
 - Reachy Mini robot with ReSpeaker XVF3800 microphone
 - Home Assistant 2024.1 or later
 - ESPHome integration enabled
 
-## Wiki Pages
+## Wake Words
 
-- [[Installation Guide|Installation]] - Detailed installation instructions
-- [[User Manual|User-Manual]] - Complete feature documentation
-- [[Configuration|Configuration]] - Configuration options
-- [[Troubleshooting|Troubleshooting]] - Common issues and solutions
-
-## Supported Wake Words
-
-| Wake Word | Description |
-|-----------|-------------|
-| Okay Nabu | Default wake word |
-| Hey Jarvis | Alternative |
-| Alexa | Alternative |
-| Hey Luna | Alternative |
-| Stop | Stop conversation |
+Okay Nabu (default), Hey Jarvis, Alexa, Hey Luna, Stop
 
 ## Home Assistant Integration
 
-The robot connects via ESPHome protocol on port 6053. Home Assistant will auto-discover the device via mDNS.
+Connects via ESPHome protocol on port 6053. Auto-discovered via mDNS.
 
-## Links
+## Wiki Pages
 
-- [GitHub Repository](https://github.com/ha-china/Reachy_Mini_For_Home_Assistant)
-- [3D Visualization Card](https://github.com/Desmond-Dong/ha-reachy-mini)
+- [[Troubleshooting|Troubleshooting]] - Common issues and solutions
 
 ---
 
