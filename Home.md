@@ -1,38 +1,78 @@
-# Reachy Mini for Home Assistant (v1.0.0)
+# Reachy Mini for Home Assistant Wiki (v1.0.0)
 
 > [!WARNING]
-> **本 Wiki 页面由 AI 生成/维护（AI-generated）。**
-> 已按当前项目代码对齐，但请在升级版本后复核关键行为。
+> **This wiki is AI-generated and AI-maintained.**
+> **本 Wiki 由 AI 生成并维护。**
+> Please verify behavior after upgrades. 升级版本后请复核关键行为。
 
-本项目将 Reachy Mini 深度集成到 Home Assistant（ESPHome Voice Satellite）。
+---
 
-## 快速导航
+## English
 
-- [[Installation|Installation]] - 安装和连接步骤
-- [[User-Manual|User Manual]] - 功能说明和使用建议
-- [[Troubleshooting|Troubleshooting]] - 常见问题处理
+Reachy Mini + Home Assistant integration based on ESPHome Voice Satellite.
 
-## 核心能力
+### What this project provides
 
-- 🎤 语音助手：本地唤醒词 + HA STT/TTS
-- 🤖 运动控制：头部/身体/天线姿态、Look At、DOA 声源转向
-- 👀 视觉：YOLO 单人脸跟踪（可开关）、人脸状态传感
-- ✋ 手势：HaGRID ONNX 手势检测（可开关）+ 置信度上报
-- 😊 情绪动作：丰富情绪选择器，支持语音交互时动作反馈
-- 🔊 Sendspin：多房间音频接收（默认关闭，可持久化）
-- 🧰 系统运维：睡眠/唤醒、静音、摄像头禁用、诊断传感器
+- Local wake-word pipeline + Home Assistant STT/TTS orchestration
+- Robot motion control (head/body/antennas), `look_at`, DOA turn-to-sound
+- Vision pipeline with switchable face tracking and gesture detection
+- Emotion selector and interaction animations
+- Sendspin multi-room playback integration (default OFF, persistent)
+- Runtime controls for sleep/wake, mute, camera suspend, and diagnostics
 
-## 当前设计说明
+### Current scope and performance policy
 
-- 视觉跟踪范围：当前为单人脸跟踪优先，不做多人切换策略。
-- TTS 路径：当前以稳定性为优先，使用现有 URL/文件播放路径；流式 TTS 方案暂缓。
-- 性能默认值：`sendspin`、`face_tracking`、`gesture_detection`、`idle_motion` 默认关闭并持久化。
+- Face tracking is single-face priority (no multi-person switching policy)
+- Streaming TTS is intentionally deferred; stable playback path is used
+- Default performance-first switches are OFF and persisted:
+  - `sendspin_enabled`
+  - `face_tracking_enabled`
+  - `gesture_detection_enabled`
+  - `idle_motion_enabled`
 
-## 连接信息
+### Read next
 
-- ESPHome: `6053`
+- [[Installation|Installation]]
+- [[User-Manual|User Manual]]
+- [[Troubleshooting|Troubleshooting]]
+
+### Ports
+
+- ESPHome API: `6053`
 - Camera MJPEG: `8081`
 
 ---
 
-Reachy Mini + Home Assistant Wiki (maintained for current project behavior)
+## 中文
+
+本项目将 Reachy Mini 深度接入 Home Assistant（基于 ESPHome Voice Satellite）。
+
+### 项目能力
+
+- 本地唤醒词 + HA STT/TTS 语音链路
+- 机器人运动控制（头/身体/天线）、`look_at`、DOA 声源转向
+- 可开关视觉能力：人脸跟踪与手势检测
+- 情绪选择器与语音交互动作反馈
+- Sendspin 多房间音频接入（默认关闭，支持持久化）
+- 运行时控制：睡眠/唤醒、静音、摄像头挂起、系统诊断
+
+### 当前范围与性能策略
+
+- 人脸跟踪为单人脸优先，不做多人切换策略
+- 流式 TTS 当前暂缓，优先使用稳定播放路径
+- 为保证性能，以下开关默认关闭并持久化：
+  - `sendspin_enabled`
+  - `face_tracking_enabled`
+  - `gesture_detection_enabled`
+  - `idle_motion_enabled`
+
+### 建议阅读顺序
+
+- [[Installation|Installation]]
+- [[User-Manual|User Manual]]
+- [[Troubleshooting|Troubleshooting]]
+
+### 端口
+
+- ESPHome API: `6053`
+- Camera MJPEG: `8081`

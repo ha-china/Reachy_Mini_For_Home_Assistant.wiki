@@ -1,4 +1,4 @@
-# User Manual
+# User Manual / 用户手册
 
 > [!WARNING]
 > **本 Wiki 页面由 AI 生成/维护（AI-generated）。**
@@ -99,9 +99,9 @@
 - ESPHome API: `6053`
 - Camera MJPEG: `8081`
 
-## 9) 3D Visualization Card
+## 9) 3D Visualization Card / 3D 可视化卡片
 
-- 可选安装：[ha-reachy-mini](https://github.com/Desmond-Dong/ha-reachy-mini)
+- 可选安装 / Optional: [ha-reachy-mini-card](https://github.com/ha-china/ha-reachy-mini-card)
 
 ## 10) Full Entity List (All Implemented Functions)
 
