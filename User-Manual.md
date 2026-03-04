@@ -218,4 +218,64 @@ Entity count note: Wireless full set is 64 entities (including IMU).
 
 ### 完整实体清单
 
-实体清单与英文段落完全一致，Object ID 为最终权威标识。
+#### Phase 1
+
+`daemon_state`, `backend_ready`, `speaker_volume`, `mute`, `camera_disabled`, `idle_motion_enabled`, `sendspin_enabled`, `face_tracking_enabled`, `gesture_detection_enabled`, `face_confidence_threshold`
+
+#### Phase 2
+
+`motors_enabled`, `wake_up`, `go_to_sleep`, `sleep_mode`, `services_suspended`
+
+#### Phase 3
+
+`head_x`, `head_y`, `head_z`, `head_roll`, `head_pitch`, `head_yaw`, `body_yaw`, `antenna_left`, `antenna_right`
+
+#### Phase 4
+
+`look_at_x`, `look_at_y`, `look_at_z`
+
+#### Phase 5
+
+`doa_angle`, `speech_detected`, `doa_tracking_enabled`
+
+#### Phase 6
+
+`control_loop_frequency`, `sdk_version`, `robot_name`, `wireless_version`, `simulation_mode`, `wlan_ip`, `error_message`
+
+#### Phase 7
+
+`imu_accel_x`, `imu_accel_y`, `imu_accel_z`, `imu_gyro_x`, `imu_gyro_y`, `imu_gyro_z`, `imu_temperature`
+
+#### Phase 8
+
+`emotion`
+
+#### Phase 9
+
+`microphone_volume`
+
+#### Phase 10
+
+`camera`
+
+#### Phase 12
+
+`agc_enabled`, `agc_max_gain`, `noise_suppression`, `echo_cancellation_converged`
+
+#### Phase 21
+
+`continuous_conversation`
+
+#### Phase 22
+
+`gesture_detected`, `gesture_confidence`
+
+#### Phase 23
+
+`face_detected`
+
+#### Phase 24
+
+`sys_cpu_percent`, `sys_cpu_temperature`, `sys_memory_percent`, `sys_memory_used`, `sys_disk_percent`, `sys_disk_free`, `sys_uptime`, `sys_process_cpu`, `sys_process_memory`
+
+实体数量说明：Wireless 全量为 64 个实体（包含 IMU）。
