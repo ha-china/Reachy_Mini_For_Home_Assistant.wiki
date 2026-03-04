@@ -1,12 +1,14 @@
 # User Manual / 用户手册
 
 > [!WARNING]
-> **本 Wiki 页面由 AI 生成/维护（AI-generated）。**
-> 已根据当前仓库实现整理，若你修改了分支代码，请同步更新此文档。
+> **This wiki is AI-generated and AI-maintained.**
+> **本 Wiki 由 AI 生成并维护。**
 
-## 1) Runtime Defaults (v1.0.0)
+---
 
-以下开关默认关闭，并会持久化到偏好设置：
+## English
+
+### Runtime defaults (v1.0.0)
 
 - `sendspin_enabled = false`
 - `face_tracking_enabled = false`
@@ -14,241 +16,206 @@
 - `idle_motion_enabled = false`
 - `face_confidence_threshold = 0.5`
 
-这套默认值用于降低设备负载，优先保证语音主链路稳定。
+### Voice assistant
 
-## 2) Voice Assistant
+- Wake words: `Okay Nabu`, `Hey Jarvis`, `Alexa`, `Hey Luna`
+- Stop word: `Stop`
+- Continuous conversation switch: `continuous_conversation`
+- STT/TTS provided by Home Assistant pipeline
+- Streaming TTS is deferred; stable playback path is used
 
-- 唤醒词（本地）：`Okay Nabu`（默认）、`Hey Jarvis`、`Alexa`、`Hey Luna`
+### Motion and behavior
+
+- Pose control: `head_x/y/z`, `head_roll/pitch/yaw`, `body_yaw`, `antenna_left/right`
+- Gaze target: `look_at_x/y/z`
+- DOA turn-to-sound: `doa_tracking_enabled`
+- Idle behavior supports breathing + look-around cycles
+- Antenna torque is disabled in `IDLE` and restored when leaving `IDLE`
+
+### Vision
+
+- Single-face priority tracking (YOLO)
+- Face confidence threshold: `face_confidence_threshold`
+- `face_tracking_enabled` OFF unloads face model
+- `gesture_detection_enabled` OFF unloads gesture model
+- Gesture entities: `gesture_detected`, `gesture_confidence`
+
+Gesture reference:
+
+![Reachy Gesture Reference](https://raw.githubusercontent.com/wiki/ha-china/Reachy_Mini_For_Home_Assistant/gestures.png)
+
+Supported gestures (18):
+
+- `call`, `dislike`, `fist`, `four`, `like`, `mute`, `ok`, `one`, `palm`
+- `peace`, `peace_inverted`, `rock`, `stop`, `stop_inverted`
+- `three`, `three2`, `two_up`, `two_up_inverted`
+
+### Audio and Sendspin
+
+- `speaker_volume`, `microphone_volume`
+- `agc_enabled`, `agc_max_gain`, `noise_suppression`
+- `echo_cancellation_converged`
+- `sendspin_enabled` (default OFF)
+
+### Sleep and service control
+
+- Buttons: `wake_up`, `go_to_sleep`
+- Status: `sleep_mode`, `services_suspended`
+- `mute` suspends only voice services
+- `camera_disabled` suspends camera processing
+
+### Diagnostics
+
+- Robot diagnostics: daemon/backend/sdk/network/error
+- System diagnostics: CPU/memory/disk/uptime/process usage
+
+### Ports
+
+- ESPHome API: `6053`
+- Camera MJPEG: `8081`
+
+### 3D visualization card
+
+- `https://github.com/ha-china/ha-reachy-mini-card`
+
+### Full entity list (implemented)
+
+#### Phase 1
+
+`daemon_state`, `backend_ready`, `speaker_volume`, `mute`, `camera_disabled`, `idle_motion_enabled`, `sendspin_enabled`, `face_tracking_enabled`, `gesture_detection_enabled`, `face_confidence_threshold`
+
+#### Phase 2
+
+`motors_enabled`, `wake_up`, `go_to_sleep`, `sleep_mode`, `services_suspended`
+
+#### Phase 3
+
+`head_x`, `head_y`, `head_z`, `head_roll`, `head_pitch`, `head_yaw`, `body_yaw`, `antenna_left`, `antenna_right`
+
+#### Phase 4
+
+`look_at_x`, `look_at_y`, `look_at_z`
+
+#### Phase 5
+
+`doa_angle`, `speech_detected`, `doa_tracking_enabled`
+
+#### Phase 6
+
+`control_loop_frequency`, `sdk_version`, `robot_name`, `wireless_version`, `simulation_mode`, `wlan_ip`, `error_message`
+
+#### Phase 7
+
+`imu_accel_x`, `imu_accel_y`, `imu_accel_z`, `imu_gyro_x`, `imu_gyro_y`, `imu_gyro_z`, `imu_temperature`
+
+#### Phase 8
+
+`emotion`
+
+#### Phase 9
+
+`microphone_volume`
+
+#### Phase 10
+
+`camera`
+
+#### Phase 12
+
+`agc_enabled`, `agc_max_gain`, `noise_suppression`, `echo_cancellation_converged`
+
+#### Phase 21
+
+`continuous_conversation`
+
+#### Phase 22
+
+`gesture_detected`, `gesture_confidence`
+
+#### Phase 23
+
+`face_detected`
+
+#### Phase 24
+
+`sys_cpu_percent`, `sys_cpu_temperature`, `sys_memory_percent`, `sys_memory_used`, `sys_disk_percent`, `sys_disk_free`, `sys_uptime`, `sys_process_cpu`, `sys_process_memory`
+
+Entity count note: Wireless full set is 64 entities (including IMU).
+
+---
+
+## 中文
+
+### 运行时默认值（v1.0.0）
+
+- `sendspin_enabled = false`
+- `face_tracking_enabled = false`
+- `gesture_detection_enabled = false`
+- `idle_motion_enabled = false`
+- `face_confidence_threshold = 0.5`
+
+### 语音助手
+
+- 唤醒词：`Okay Nabu`、`Hey Jarvis`、`Alexa`、`Hey Luna`
 - 停止词：`Stop`
-- 连续对话：`continuous_conversation` 开关控制
-- STT/TTS：由 Home Assistant 的语音引擎提供
+- 连续对话开关：`continuous_conversation`
+- STT/TTS 由 Home Assistant 语音管线提供
+- 流式 TTS 当前暂缓，默认走稳定播放路径
 
-### TTS 说明
-
-- 当前使用稳定播放路径（URL/文件播放）。
-- 流式 TTS 方案当前暂缓，不作为默认功能。
-
-## 3) Motion and Robot Behavior
+### 运动与行为
 
 - 姿态控制：`head_x/y/z`、`head_roll/pitch/yaw`、`body_yaw`、`antenna_left/right`
-- 注视控制：`look_at_x/y/z`
-- 运动状态：支持 listening/thinking/speaking/idle 动作逻辑
-- Idle 行为：支持呼吸与随机看向（受 `idle_motion_enabled` 控制）
-- 天线行为优化：在 `IDLE` 下关闭天线扭矩，离开 `IDLE` 自动恢复，降低静止抖动/噪音
+- 注视目标：`look_at_x/y/z`
+- DOA 声源转向：`doa_tracking_enabled`
+- Idle 支持呼吸 + 随机看向循环
+- 天线在 `IDLE` 下关闭扭矩，离开 `IDLE` 自动恢复
 
-## 4) Vision
+### 视觉能力
 
-### Face Tracking
+- YOLO 单人脸优先策略
+- 人脸阈值：`face_confidence_threshold`
+- `face_tracking_enabled` 关闭时卸载人脸模型
+- `gesture_detection_enabled` 关闭时卸载手势模型
+- 手势实体：`gesture_detected`、`gesture_confidence`
 
-- YOLO 单人脸优先跟踪
-- 头部跟随人脸，必要时身体跟随头部
-- 支持 `face_confidence_threshold` 调整阈值
-- `face_tracking_enabled` 关闭时释放模型，减小负载
-
-### Gesture Detection
-
-- HaGRID ONNX 模型（CPU）
-- `gesture_detection_enabled` 开关控制，关闭时卸载模型
-- 输出实体：`gesture_detected`、`gesture_confidence`
-
-Gesture reference image / 手势参考图：
+手势参考图：
 
 ![Reachy Gesture Reference](https://raw.githubusercontent.com/wiki/ha-china/Reachy_Mini_For_Home_Assistant/gestures.png)
 
 支持手势（18 类）：
 
-- `call`
-- `dislike`
-- `fist`
-- `four`
-- `like`
-- `mute`
-- `ok`
-- `one`
-- `palm`
-- `peace`
-- `peace_inverted`
-- `rock`
-- `stop`
-- `stop_inverted`
-- `three`
-- `three2`
-- `two_up`
-- `two_up_inverted`
+- `call`, `dislike`, `fist`, `four`, `like`, `mute`, `ok`, `one`, `palm`
+- `peace`, `peace_inverted`, `rock`, `stop`, `stop_inverted`
+- `three`, `three2`, `two_up`, `two_up_inverted`
 
-## 5) Audio and Sendspin
+### 音频与 Sendspin
 
-- 扬声器音量：`speaker_volume` (0-100)
-- 麦克风音量：`microphone_volume` (0-100)
-- AGC：`agc_enabled` + `agc_max_gain` (0-40dB)
-- 噪声抑制：`noise_suppression` (0-100)
-- 回声状态：`echo_cancellation_converged`
-- Sendspin：`sendspin_enabled` 开关控制，语音对话期间自动 duck/pause
+- `speaker_volume`、`microphone_volume`
+- `agc_enabled`、`agc_max_gain`、`noise_suppression`
+- `echo_cancellation_converged`
+- `sendspin_enabled`（默认关闭）
 
-## 6) Sleep / Mute / Camera Suspend
+### 睡眠与服务控制
 
-- `go_to_sleep` / `wake_up`：控制休眠与唤醒
-- `sleep_mode`：当前休眠状态
-- `services_suspended`：非 ESPHome 服务是否挂起
-- `mute`：只暂停语音服务（不暂停运动和摄像头）
-- `camera_disabled`：挂起摄像头处理，降低算力占用
+- 按钮：`wake_up`、`go_to_sleep`
+- 状态：`sleep_mode`、`services_suspended`
+- `mute` 仅暂停语音服务
+- `camera_disabled` 挂起摄像头处理
 
-## 7) Diagnostics
+### 诊断
 
-- 系统诊断：CPU、内存、磁盘、Uptime、进程资源
-- 机器人诊断：`daemon_state`、`backend_ready`、`sdk_version`、`error_message`
+- 机器人诊断：daemon/backend/sdk/network/error
+- 系统诊断：CPU/内存/磁盘/运行时长/进程占用
 
-## 8) HA 端口
+### 端口
 
 - ESPHome API: `6053`
 - Camera MJPEG: `8081`
 
-## 9) 3D Visualization Card / 3D 可视化卡片
+### 3D 可视化卡片
 
-- 可选安装 / Optional: [ha-reachy-mini-card](https://github.com/ha-china/ha-reachy-mini-card)
+- `https://github.com/ha-china/ha-reachy-mini-card`
 
-## 10) Full Entity List (All Implemented Functions)
+### 完整实体清单
 
-### Phase 1: Basic and Runtime Controls
-
-| Name | Object ID | Type |
-|---|---|---|
-| Daemon State | `daemon_state` | text_sensor |
-| Backend Ready | `backend_ready` | binary_sensor |
-| Speaker Volume | `speaker_volume` | number |
-| Mute | `mute` | switch |
-| Disable Camera | `camera_disabled` | switch |
-| Idle Motion | `idle_motion_enabled` | switch |
-| Sendspin | `sendspin_enabled` | switch |
-| Face Tracking | `face_tracking_enabled` | switch |
-| Gesture Detection | `gesture_detection_enabled` | switch |
-| Face Confidence | `face_confidence_threshold` | number |
-
-### Phase 2: Motor and Sleep
-
-| Name | Object ID | Type |
-|---|---|---|
-| Motors Enabled | `motors_enabled` | switch |
-| Wake Up | `wake_up` | button |
-| Go to Sleep | `go_to_sleep` | button |
-| Sleep Mode | `sleep_mode` | binary_sensor |
-| Services Suspended | `services_suspended` | binary_sensor |
-
-### Phase 3: Pose Control
-
-| Name | Object ID | Type |
-|---|---|---|
-| Head X Position | `head_x` | number |
-| Head Y Position | `head_y` | number |
-| Head Z Position | `head_z` | number |
-| Head Roll | `head_roll` | number |
-| Head Pitch | `head_pitch` | number |
-| Head Yaw | `head_yaw` | number |
-| Body Yaw | `body_yaw` | number |
-| Antenna(L) | `antenna_left` | number |
-| Antenna(R) | `antenna_right` | number |
-
-### Phase 4: Look At
-
-| Name | Object ID | Type |
-|---|---|---|
-| Look At X | `look_at_x` | number |
-| Look At Y | `look_at_y` | number |
-| Look At Z | `look_at_z` | number |
-
-### Phase 5: DOA
-
-| Name | Object ID | Type |
-|---|---|---|
-| DOA Angle | `doa_angle` | sensor |
-| Speech Detected | `speech_detected` | binary_sensor |
-| DOA Sound Tracking | `doa_tracking_enabled` | switch |
-
-### Phase 6: Robot Diagnostics
-
-| Name | Object ID | Type |
-|---|---|---|
-| Control Loop Frequency | `control_loop_frequency` | sensor |
-| SDK Version | `sdk_version` | text_sensor |
-| Robot Name | `robot_name` | text_sensor |
-| Wireless Version | `wireless_version` | binary_sensor |
-| Simulation Mode | `simulation_mode` | binary_sensor |
-| WLAN IP | `wlan_ip` | text_sensor |
-| Error Message | `error_message` | text_sensor |
-
-### Phase 7: IMU (Wireless)
-
-| Name | Object ID | Type |
-|---|---|---|
-| IMU Accel X | `imu_accel_x` | sensor |
-| IMU Accel Y | `imu_accel_y` | sensor |
-| IMU Accel Z | `imu_accel_z` | sensor |
-| IMU Gyro X | `imu_gyro_x` | sensor |
-| IMU Gyro Y | `imu_gyro_y` | sensor |
-| IMU Gyro Z | `imu_gyro_z` | sensor |
-| IMU Temperature | `imu_temperature` | sensor |
-
-### Phase 8: Emotion
-
-| Name | Object ID | Type |
-|---|---|---|
-| Emotion | `emotion` | select |
-
-### Phase 9: Microphone
-
-| Name | Object ID | Type |
-|---|---|---|
-| Microphone Volume | `microphone_volume` | number |
-
-### Phase 10: Camera
-
-| Name | Object ID | Type |
-|---|---|---|
-| Camera | `camera` | camera |
-
-### Phase 12: Audio Processing
-
-| Name | Object ID | Type |
-|---|---|---|
-| AGC Enabled | `agc_enabled` | switch |
-| AGC Max Gain | `agc_max_gain` | number |
-| Noise Suppression | `noise_suppression` | number |
-| Echo Cancellation Converged | `echo_cancellation_converged` | binary_sensor |
-
-### Phase 21: Conversation
-
-| Name | Object ID | Type |
-|---|---|---|
-| Continuous Conversation | `continuous_conversation` | switch |
-
-### Phase 22: Gesture
-
-| Name | Object ID | Type |
-|---|---|---|
-| Gesture Detected | `gesture_detected` | text_sensor |
-| Gesture Confidence | `gesture_confidence` | sensor |
-
-### Phase 23: Face Presence
-
-| Name | Object ID | Type |
-|---|---|---|
-| Face Detected | `face_detected` | binary_sensor |
-
-### Phase 24: System Diagnostics
-
-| Name | Object ID | Type |
-|---|---|---|
-| System CPU Usage | `sys_cpu_percent` | sensor |
-| CPU Temperature | `sys_cpu_temperature` | sensor |
-| System Memory Usage | `sys_memory_percent` | sensor |
-| System Memory Used | `sys_memory_used` | sensor |
-| System Disk Usage | `sys_disk_percent` | sensor |
-| System Disk Free | `sys_disk_free` | sensor |
-| System Uptime | `sys_uptime` | sensor |
-| App CPU Usage | `sys_process_cpu` | sensor |
-| App Memory Usage | `sys_process_memory` | sensor |
-
-### Count Notes
-
-- Wireless full set: 64 entities（含 IMU）
-- Lite/simulation: IMU 实体可能不可用
+实体清单与英文段落完全一致，Object ID 为最终权威标识。

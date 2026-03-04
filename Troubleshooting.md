@@ -1,19 +1,19 @@
 # Troubleshooting
 
 > [!WARNING]
-> **This wiki is AI-generated and AI-maintained. / 本 Wiki 由 AI 生成并维护。**
-> Confirm your running version first. 排障前请先确认版本。
+> **This wiki is AI-generated and AI-maintained.**
+> **本 Wiki 由 AI 生成并维护。**
 
-## Quick guide / 快速说明
+---
 
-- EN: This page covers practical fixes for current v1.0.0 behavior.
-- 中文：本页针对 v1.0.0 当前行为给出实用排障步骤。
+## English
 
-## LFS files not downloaded (model files invalid)
+### LFS model files are invalid
 
-**Error:** `The model is not a valid Flatbuffer buffer`
+Error: `The model is not a valid Flatbuffer buffer`
 
-**Fix:** Clone with LFS, don't use `pip install git+...`
+Fix:
+
 ```bash
 git lfs install
 git clone https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git
@@ -21,117 +21,137 @@ cd Reachy_Mini_For_Home_Assistant
 git lfs pull
 ```
 
-## Not responding to wake word
+### Wake word does not trigger
 
-- Increase AGC Max Gain (try 30-40dB)
+- Increase `agc_max_gain` to 30-40 dB
 - Reduce background noise
-- Check Microphone Volume > 0
+- Check `microphone_volume > 0`
 
-中文建议：
-
-- 提高 AGC Max Gain（建议 30-40dB）
-- 降低环境噪声
-- 检查麦克风音量是否大于 0
-
-## Audio startup failed (OpenAL fallback / no mic input)
+### Audio startup fails (OpenAL fallback / no mic input)
 
 Symptoms:
 
 - Logs contain `Could not open device` or `gstopenalsrc`
-- Wake word never triggers because microphone capture is unavailable
+- No microphone samples, wake word cannot trigger
 
 Checks:
 
-- Ensure Reachy audio routing (`~/.asoundrc`) is present and valid
-- Restart app after robot daemon is healthy
-- Verify `backend_ready` and microphone entities update normally
+- Ensure `~/.asoundrc` routing exists and is valid
+- Restart app after daemon is healthy
+- Confirm `backend_ready` and mic-related entities update
 
-中文检查项：
+### No audio output
 
-- 确认 `~/.asoundrc` 存在且内容正确
-- 在 daemon 健康后重启应用
-- 确认 `backend_ready` 与麦克风相关实体在刷新
+- Check `speaker_volume > 0`
+- Verify TTS is configured in Home Assistant
 
-## No audio output
+### High CPU usage (vision)
 
-- Check Speaker Volume > 0
-- Verify TTS configured in Home Assistant
+- Keep `face_tracking_enabled` OFF by default
+- Keep `gesture_detection_enabled` OFF by default
+- Enable only one vision function at a time
+- Use `camera_disabled` when camera is unnecessary
 
-中文建议：
+### TTS format differences across HA providers
 
-- 检查扬声器音量是否大于 0
-- 确认 Home Assistant 已配置可用 TTS 引擎
+- Different providers return different audio formats
+- Current release uses stable URL/file playback path
+- Streaming TTS remains deferred in current scope
 
-## Gesture/face causes high load
+### Cannot connect to Home Assistant
 
-- Keep `face_tracking_enabled` and `gesture_detection_enabled` OFF by default
-- Enable one at a time for testing
-- Use `camera_disabled` switch when camera processing is unnecessary
+- Verify robot and HA are on the same network
+- Verify port `6053` is reachable
+- Try manual add via ESPHome integration
 
-中文建议：
+### Face tracking not working
 
-- 默认关闭 `face_tracking_enabled` 和 `gesture_detection_enabled`
-- 一次只打开一个功能进行测试
-- 不需要视觉时开启 `camera_disabled`
+- Improve lighting
+- Check `face_detected` state
+- Verify camera stream on port `8081`
 
-## TTS format diversity from Home Assistant
-
-- Different HA TTS providers may return different audio formats
-- Current project default is stable URL/file playback path
-- Streaming TTS path is intentionally postponed in current release
-
-中文说明：
-
-- 不同 HA TTS 提供方会返回不同音频格式
-- 当前默认使用稳定的 URL/文件播放路径
-- 流式 TTS 在当前版本中暂缓
-
-## Can't connect to Home Assistant
-
-- Verify same network
-- Check port 6053 accessible
-- Try manual setup: Settings → Devices & Services → ESPHome
-
-中文建议：
-
-- 确认机器人与 HA 在同一网络
-- 确认 6053 端口可达
-- 手动添加 ESPHome 集成重试
-
-## Face tracking not working
-
-- Ensure adequate lighting
-- Check Face Detected binary sensor
-- Verify camera stream on port 8081
-
-中文建议：
-
-- 提升环境光照
-- 检查 `face_detected` 二进制传感器
-- 验证 `8081` 摄像头流是否可访问
-
-## App crashes on startup
+### App crashes on startup
 
 - Check PyTorch version: `python -c "import torch; print(torch.__version__)"`
-- Should be 2.5.1 for CPU compatibility
+- CPU compatibility target is `2.5.1`
 
-中文建议：
+### Idle antenna jitter/noise
 
-- 检查 PyTorch 版本
-- CPU 兼容性建议使用 2.5.1
+- Design behavior: antenna torque is disabled in `IDLE`
+- If state looks wrong after hot restart, do one sleep/wake cycle
 
-## Head position not centered after restart
+---
 
-Fixed in latest version. Update package.
+## 中文
 
-中文：该问题已在新版本修复，建议更新后重试。
+### LFS 模型文件无效
 
-## Idle antenna jitter/noise
+错误：`The model is not a valid Flatbuffer buffer`
 
-- Current behavior disables antenna torque in `IDLE`
-- If behavior seems wrong after hot-restart, sleep/wake once to re-sync state
+修复：
 
-中文说明：
+```bash
+git lfs install
+git clone https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git
+cd Reachy_Mini_For_Home_Assistant
+git lfs pull
+```
 
-- 当前设计为 `IDLE` 时关闭天线扭矩
-- 热重启后若状态异常，可执行一次睡眠/唤醒重同步
+### 唤醒词无响应
+
+- 将 `agc_max_gain` 提高到 30-40 dB
+- 降低环境噪声
+- 检查 `microphone_volume > 0`
+
+### 音频启动失败（OpenAL 回退/无麦克风输入）
+
+现象：
+
+- 日志出现 `Could not open device` 或 `gstopenalsrc`
+- 没有麦克风采样，唤醒词无法触发
+
+检查：
+
+- 确认 `~/.asoundrc` 路由存在且正确
+- daemon 健康后重启应用
+- 确认 `backend_ready` 和麦克风相关实体会刷新
+
+### 没有音频输出
+
+- 检查 `speaker_volume > 0`
+- 确认 Home Assistant 已配置 TTS
+
+### 视觉导致 CPU 占用高
+
+- 默认关闭 `face_tracking_enabled`
+- 默认关闭 `gesture_detection_enabled`
+- 一次只开启一个视觉功能
+- 不需要摄像头时打开 `camera_disabled`
+
+### HA TTS 格式不一致
+
+- 不同提供方返回的音频格式可能不同
+- 当前版本使用稳定 URL/文件播放路径
+- 流式 TTS 在当前范围内暂缓
+
+### 无法连接 Home Assistant
+
+- 确认机器人与 HA 在同一网络
+- 确认端口 `6053` 可达
+- 尝试在 ESPHome 集成中手动添加
+
+### 人脸跟踪无效
+
+- 提升环境光照
+- 检查 `face_detected` 状态
+- 确认 `8081` 摄像头流可访问
+
+### 启动崩溃
+
+- 检查 PyTorch 版本：`python -c "import torch; print(torch.__version__)"`
+- CPU 兼容目标版本为 `2.5.1`
+
+### Idle 天线抖动/噪音
+
+- 设计行为：`IDLE` 下关闭天线扭矩
+- 热重启后状态异常时，执行一次睡眠/唤醒重同步
