@@ -1,7 +1,8 @@
 # Installation
 
 > [!WARNING]
-> **This wiki is AI-generated and AI-maintained. / 本 Wiki 由 AI 生成并维护。**
+> **This wiki is AI-generated and AI-maintained.**
+> **本 Wiki 由 AI 生成并维护。**
 
 ---
 
@@ -67,7 +68,7 @@ Manual:
 
 ### 方案 A：应用商店安装（推荐）
 
-1. 在 Reachy Mini App Store 安装 `reachy_mini_home_assistant`
+1. 在 Reachy Mini 应用商店（App Store）安装 `reachy_mini_home_assistant`
 2. 启动应用并等待日志显示 ESPHome 服务启动完成
 3. 在 Home Assistant 中自动发现或手动添加设备
 

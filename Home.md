@@ -3,7 +3,8 @@
 > [!WARNING]
 > **This wiki is AI-generated and AI-maintained.**
 > **本 Wiki 由 AI 生成并维护。**
-> Please verify behavior after upgrades. 升级版本后请复核关键行为。
+> Please verify behavior after upgrades.
+> 升级版本后请复核关键行为。
 
 ---
 

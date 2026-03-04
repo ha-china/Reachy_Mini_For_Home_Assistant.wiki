@@ -167,7 +167,7 @@ Entity count note: Wireless full set is 64 entities (including IMU).
 - 姿态控制：`head_x/y/z`、`head_roll/pitch/yaw`、`body_yaw`、`antenna_left/right`
 - 注视目标：`look_at_x/y/z`
 - DOA 声源转向：`doa_tracking_enabled`
-- Idle 支持呼吸 + 随机看向循环
+- 空闲态（IDLE）支持呼吸 + 随机看向循环
 - 天线在 `IDLE` 下关闭扭矩，离开 `IDLE` 自动恢复
 
 ### 视觉能力
@@ -204,7 +204,7 @@ Entity count note: Wireless full set is 64 entities (including IMU).
 
 ### 诊断
 
-- 机器人诊断：daemon/backend/sdk/network/error
+- 机器人诊断：守护进程/后端/SDK/网络/错误状态
 - 系统诊断：CPU/内存/磁盘/运行时长/进程占用
 
 ### 端口
