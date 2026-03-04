@@ -53,7 +53,7 @@
 
 Gesture reference image / 手势参考图：
 
-![Reachy Gesture Reference](gestures.png)
+![Reachy Gesture Reference](https://raw.githubusercontent.com/wiki/ha-china/Reachy_Mini_For_Home_Assistant/gestures.png)
 
 支持手势（18 类）：
 
