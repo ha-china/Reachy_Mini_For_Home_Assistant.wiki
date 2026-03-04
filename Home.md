@@ -1,43 +1,38 @@
-# Reachy Mini for Home Assistant
+# Reachy Mini for Home Assistant (v1.0.0)
 
-Deep integration of Reachy Mini robot with Home Assistant.
+> [!WARNING]
+> **本 Wiki 页面由 AI 生成/维护（AI-generated）。**
+> 已按当前项目代码对齐，但请在升级版本后复核关键行为。
 
-## Features
+本项目将 Reachy Mini 深度集成到 Home Assistant（ESPHome Voice Satellite）。
 
-- 🎤 Voice Assistant - Wake word detection, STT/TTS via Home Assistant
-- 👀 Face Tracking - YOLO-based face detection
-- ✋ Gesture Detection - 10+ hand gestures with robot responses
-- 😊 35 Emotions - Rich emotional expressions
-- 🔊 Multi-Room Audio - Sendspin support
+## 快速导航
 
-## Installation
+- [[Installation|Installation]] - 安装和连接步骤
+- [[User-Manual|User Manual]] - 功能说明和使用建议
+- [[Troubleshooting|Troubleshooting]] - 常见问题处理
 
-```bash
-source /venvs/apps_venv/bin/activate
-pip install git+https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git
+## 核心能力
 
-#中国用户：
-pip install git+https://github.com/ha-china/Reachy_Mini_For_Home_Assistant.git -i https://pypi.tuna.tsinghua.edu.cn/simple
-```
+- 🎤 语音助手：本地唤醒词 + HA STT/TTS
+- 🤖 运动控制：头部/身体/天线姿态、Look At、DOA 声源转向
+- 👀 视觉：YOLO 单人脸跟踪（可开关）、人脸状态传感
+- ✋ 手势：HaGRID ONNX 手势检测（可开关）+ 置信度上报
+- 😊 情绪动作：丰富情绪选择器，支持语音交互时动作反馈
+- 🔊 Sendspin：多房间音频接收（默认关闭，可持久化）
+- 🧰 系统运维：睡眠/唤醒、静音、摄像头禁用、诊断传感器
 
-## Requirements
+## 当前设计说明
 
-- Reachy Mini robot with ReSpeaker XVF3800 microphone
-- Home Assistant 2024.1 or later
-- ESPHome integration enabled
+- 视觉跟踪范围：当前为单人脸跟踪优先，不做多人切换策略。
+- TTS 路径：当前以稳定性为优先，使用现有 URL/文件播放路径；流式 TTS 方案暂缓。
+- 性能默认值：`sendspin`、`face_tracking`、`gesture_detection`、`idle_motion` 默认关闭并持久化。
 
-## Wake Words
+## 连接信息
 
-Okay Nabu (default), Hey Jarvis, Alexa, Hey Luna, Stop
-
-## Connect to Home Assistant
-
-Auto-discovered via mDNS, or manually add ESPHome integration with robot IP:6053
-
-## Wiki Pages
-
-- [[Troubleshooting|Troubleshooting]] - Common issues
+- ESPHome: `6053`
+- Camera MJPEG: `8081`
 
 ---
 
-*Reachy Mini Voice Assistant v0.9.9*
+Reachy Mini + Home Assistant Wiki (maintained for current project behavior)
